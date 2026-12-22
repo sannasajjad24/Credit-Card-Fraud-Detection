@@ -1,20 +1,15 @@
-
 # Credit Card Fraud Detection System
 
 ## 1. Project Introduction
-This project aims to detect fraudulent credit card transactions using Machine Learning and Deep Learning techniques.
+This project detects potentially fraudulent credit card transactions using Machine Learning. It compares three classification models and provides a Streamlit dashboard for transaction prediction and model evaluation.
 
 ## 2. Development Environment
 - Operating System: Windows
 - Programming Language: Python 3.14.3
-- Code Editor: Visual Studio Code 1.147.0 (64-bit)
-- Git Version: 2.53.0
+- Code Editor: Visual Studio Code
+- Version Control: Git and GitHub
 
-## 3. Virtual Environment
-A Python virtual environment named `.venv` was created to manage project dependencies separately.
-
-## 4. Installed Libraries
-The following libraries were installed:
+## 3. Libraries Used
 - Pandas
 - NumPy
 - Scikit-learn
@@ -24,86 +19,101 @@ The following libraries were installed:
 - Joblib
 - XGBoost
 
-## 5. Dataset Information
+## 4. Dataset Information
 Dataset: European Credit Card Fraud Detection
 
-Dataset file: `creditcard.csv`
+Original dataset:
+- Total records: 284,807
+- Features: 30
+- Target column: Class
+- Normal transactions: 284,315
+- Fraudulent transactions: 492
 
-Dataset shape: 284,807 rows and 31 columns.
-
-- Normal transactions (Class 0): 284,315
-- Fraudulent transactions (Class 1): 492
-
-## 6. Dataset Quality Check
+After preprocessing and duplicate removal:
+- Cleaned records: 283,726
+- Normal transactions: 283,253
+- Fraudulent transactions: 473
 - Missing values: 0
-- Duplicate rows: 10,81
-- Float64 columns: 30
-- Int64 columns: 1
+- Duplicate records removed: 1,081
 
-Duplicate records will be investigated during data preprocessing.
+## 5. Data Preprocessing and Methodology
+- Loaded and inspected the original dataset.
+- Removed duplicate records.
+- Separated features and target variable.
+- Split the cleaned dataset into training, validation and testing sets.
+- Used stratified splitting to preserve class distribution.
+- Applied StandardScaler to Logistic Regression features. The scaler was fitted on training data only.
+- Handled class imbalance using class weights and XGBoost's scale_pos_weight.
+- Used validation PR-AUC to select the best-performing model.
+- Evaluated final model performance on the separate test set.
 
-## 7. Project Folder Structure
-- dataset/
-- notebooks/
-- models/
-- src/
-- app/
-- requirements.txt
-- README.md
-- .gitignore
-
-## 8. Current Progress
-- Development environment configured.
-- Python virtual environment created.
-- Required libraries installed.
-- Git repository initialized.
-- Project folders and files created.
-- Dataset downloaded and loaded successfully.
-- Initial dataset inspection completed.
-
+## 6. Dataset Splitting
+- Training samples: 181,584
+- Validation samples: 45,396
+- Testing samples: 56,746
 
 ## 7. Exploratory Data Analysis (EDA)
-
-Three visualizations were created:
+Three visualizations were generated:
 - Normal vs Fraud Transaction Distribution
 - Transaction Amount Analysis
 - Feature Correlation with Fraud Class
 
 ## 8. Machine Learning Models
-
-Three models were trained:
+Three classification models were implemented:
 - Logistic Regression
 - Random Forest
 - XGBoost
 
-## 9. Model Comparison
+## 9. Final Test Results
 
-| Model | PR-AUC | ROC-AUC |
+| Model | PR-AUC | ROC-AUC | Precision | Recall | F1-score |
+|---|---:|---:|---:|---:|---:|
+| Logistic Regression | 0.6871 | 0.9617 | 0.0519 | 0.8737 | 0.0980 |
+| Random Forest | 0.8104 | 0.9289 | 0.9710 | 0.7053 | 0.8171 |
+| XGBoost | 0.8161 | 0.9690 | 0.8837 | 0.8000 | 0.8398 |
+
+XGBoost achieved the highest test PR-AUC and F1-score among the three models.
+
+## 10. XGBoost Confusion Matrix
+
+| | Predicted Normal | Predicted Fraud |
 |---|---:|---:|
-| Logistic Regression | 0.671924 | 0.965655 |
-| Random Forest | 0.805866 | 0.944371 |
-| XGBoost | 0.818819 | 0.978521 |
+| Actual Normal | 56,641 | 10 |
+| Actual Fraud | 19 | 76 |
 
-XGBoost achieved the best overall results.
-
-## 10. Web Application Features
-
+## 11. Web Application Features
 - CSV transaction upload
 - Fraud prediction
 - Fraud probability display
-- Model performance comparison
-- Interactive charts
+- Model performance metrics
+- Model comparison table and chart
+- XGBoost confusion matrix
+- Prediction distribution visualization
 - Downloadable prediction results
+- SHAP-based Explainable AI visualization
+- Transaction-level feature contribution analysis
 
-## 11. How to Run
+## 12. How to Run
 
-1. Activate the virtual environment.
-2. Install dependencies using:
+1. Activate the virtual environment:
+   `.\.venv\Scripts\Activate.ps1`
 
-   pip install -r requirements.txt
+2. Install dependencies:
+   `pip install -r requirements.txt`
 
 3. Run the dashboard:
+   `streamlit run app/dashboard.py`
 
-   streamlit run app/dashboard.py
+4. Open the local URL displayed in the terminal.
 
-4. Open the local URL in your browser.
+## 13. Project Limitations
+- The system uses three Machine Learning classification models: Logistic Regression, Random Forest, and XGBoost.
+- Predictions are based on the dataset's available features.
+- The system is an academic prototype and should not be treated as a production banking fraud detection service.
+
+## 14. Future Improvements
+- Add transaction prediction history using SQLite.
+- Improve dashboard design and usability.
+- Perform additional testing and validation.
+- Explore additional Machine Learning techniques.
+- Improve Explainable AI visualization and reporting.
